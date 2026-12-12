@@ -1,61 +1,73 @@
-# Simulacao de Engenharia Social e Phishing em Ambiente de Testes
+# Simulação de Engenharia Social e Phishing em Ambiente de Testes
 
-Laboratorio pratico de seguranca ofensiva simulando ataque de credential harvesting com Social-Engineer Toolkit (SEToolkit) no Kali Linux para conscientizacao e auditoria defensiva.
+Documentação de laboratório prático de segurança ofensiva simulando captura de credenciais (*credential harvesting*) com o Social-Engineer Toolkit (SEToolkit) no Kali Linux, com foco em conscientização e controles defensivos.
 
-> **AVISO LEGAL E ETICA PROFISSIONAL:**  
-> Este projeto foi executado estritamente em ambiente controlado e isolado de laboratorio para fins educacionais de conscientizacao em seguranca da informacao. O uso nao autorizado dessas tecnicas contra pessoas, redes ou sistemas de terceiros e ilegal. O objetivo deste documento e demonstrar como o vetor de ataque opera para embasar estrategias eficientes de defesa e prevencao.
+> **Escopo do repositório:** Este repositório é exclusivamente documental e contém evidências de laboratório (`README.md`, `assets/senha1.png` e `assets/senha2.png`), sem código executável.
 
-## Visao geral
+> **AVISO LEGAL E ÉTICA PROFISSIONAL:**  
+> Este laboratório foi executado estritamente em ambiente controlado e isolado (rede local de testes) com credenciais fictícias, para fins educacionais no curso de Cibersegurança da DIO. O uso não autorizado dessas técnicas contra pessoas, redes ou sistemas de terceiros é crime.
 
-A engenharia social continua sendo um dos principais vetores de invasao e comprometimento de credenciais em organizacoes no mundo todo. Este laboratorio documenta o fluxo mecânico de clonagem de interface e captura de dados de autenticacao atraves da ferramenta SEToolkit, evidenciando como links enganosos podem ludibriar usuarios desatentos e expondo a necessidade imperativa de mecanismos de autenticacao multifator (MFA).
+## Contexto e Problema
 
-## Ferramentas e Ambiente de Laboratorio
+A engenharia social permanece entre os principais vetores de comprometimento de credenciais em organizações. Sem visualizar na prática como uma página de login clonada intercepta dados submetidos via POST em texto claro, usuários subestimam o risco de links enganosos e equipes subestimam a importância da autenticação multifator resistente a phishing.
 
-| Componente | Especificacao |
+## Solução Proposta (Fluxo do Laboratório)
+
+```text
+Kali Linux (ambiente isolado)
+  -> SEToolkit -> Website Attack Vectors -> Credential Harvester -> Site Cloner
+  -> Cliente de teste acessa IP local e envia credenciais fictícias
+  -> Listener intercepta campos POST (usuário e senha) no terminal
+```
+
+## Ferramentas e Ambiente de Laboratório
+
+| Componente | Especificação |
 |---|---|
-| Sistema Operacional | Kali Linux |
-| Framework de Ataque | Social-Engineer Toolkit (SEToolkit) |
-| Vetor de Simulacao | Web Site Attack Vectors |
-| Metodo de Captura | Credential Harvester Attack Method (Site Cloner) |
-| Alvo da Simulacao | Pagina de autenticacao de rede social em ambiente isolado |
+| Sistema Operacional | Kali Linux (rede local isolada `192.168.x.x`) |
+| Framework utilizado | Social-Engineer Toolkit (SEToolkit) |
+| Vetor de simulação | Web Site Attack Vectors |
+| Método de captura | Credential Harvester Attack Method (Site Cloner) |
+| Alvo da simulação | Página de login clonada em ambiente isolado com dados fictícios |
 
-## Execucao da Simulacao
+## Execução da Simulação (Referência em Laboratório Isolado)
 
-O fluxo operacional do laboratorio segue os seguintes passos:
+1. Iniciar o SEToolkit com privilégios elevados no Kali Linux:
 
-1. **Elevacao de privilegios:**
 ```bash
-sudo su
+sudo setoolkit
 ```
 
-2. **Inicializacao do framework SEToolkit:**
-```bash
-setoolkit
-```
+2. Navegar pelos menus:
+   - Opção 1: `Social-Engineering Attacks`
+   - Opção 2: `Website Attack Vectors`
+   - Opção 3: `Credential Harvester Attack Method`
+   - Opção 4: `Site Cloner`
 
-3. **Navegacao e selecao de modulos:**
-- Menu 1: `Social-Engineering Attacks`
-- Menu 2: `Website Attack Vectors`
-- Menu 3: `Credential Harvester Attack Method`
-- Menu 4: `Site Cloner`
+3. Definir o endereço IP local do Kali Linux para o listener e a URL de teste a ser clonada.
 
-4. **Definicao de parametros de rede e clone:**
-- Configuracao do endereco IP local do Kali para escuta (Harvester listener).
-- Insercao da URL alvo para clonagem da pagina de login.
+## Evidências da Simulação (Credenciais Fictícias)
 
-## Evidencias e Resultados da Simulacao
+Ao submeter dados de teste na página clonada em rede local, o listener do SEToolkit exibe os campos da requisição POST em texto claro no terminal:
 
-Apos a submissao dos dados de acesso na interface clonada pelo cliente de teste, o listener do SEToolkit intercepta as variaveis de requisicao POST em texto claro no terminal do atacante:
+### Captura de teste 1
 
-### Extracao das credenciais capturadas
-Exibicao direta das variaveis de usuario e senha coletadas pelo processo harvester:
-![Evidencia das credenciais interceptadas](assets/senha2.png)
+![Primeira evidência de captura com dados fictícios](assets/senha1.png)
 
-## Medidas de Defesa e Mitigacao
+### Captura de teste 2
 
-Para neutralizar de forma eficaz os riscos associados a este vetor de ataque, recomendam-se as seguintes praticas defensivas:
+![Segunda evidência de captura com dados fictícios](assets/senha2.png)
 
-1. **Autenticacao Multifator Obrigatoria (MFA):** Adocao de chaves fisicas de seguranca (FIDO2/WebAuthn) ou autenticadores temporizados baseados em app (TOTP), que tornam a posse exclusiva da senha insuficiente para acesso a conta.
-2. **Inspecao de URL e Certificados Digitais:** Treinamento continuo de colaboradores para verificacao do nome de dominio exato e validade de certificados SSL/TLS antes da insercao de dados sensiveis.
-3. **Filtros Antiphishing e DNS Seguro:** Utilizacao de gateways de seguranca de e-mail e provedores de DNS com listas dinamicas de bloqueio de dominios recem-registrados ou suspeitos.
-4. **Gerenciadores de Senha com Preenchimento Automatico Fiel:** Os gerenciadores de senha vinculam a credencial ao dominio oficial e recusam o autopreenchimento caso o dominio seja diferente, mitigando falhas humanas.
+## Medidas de Defesa e Mitigação
+
+1. **Autenticação Multifator resistente a phishing (FIDO2 / WebAuthn / Passkeys):** vincula criptograficamente a autenticação ao domínio legítimo, impedindo o uso da credencial capturada por um proxy ou clone.
+2. **Gerenciadores de senha:** vinculam credenciais ao domínio oficial e recusam o autopreenchimento em domínios falsificados ou endereços IP.
+3. **Filtros antiphishing e DNS seguro:** gateways de e-mail e resolvedores DNS com bloqueio de domínios recém-registrados ou maliciosos.
+4. **Conscientização contínua e inspeção de URL/TLS:** verificação do domínio exato antes de inserir dados de acesso.
+
+## Resultados e Limitações Conhecidas
+
+- **Resultados verificados:** demonstração bem-sucedida da interceptação de campos POST em ambiente local isolado com credenciais fictícias (`assets/senha1.png` e `assets/senha2.png`).
+- **Limitações conhecidas:**
+  - Repositório estritamente documental (sem scripts próprios ou automação de laboratório em container/Vagrant).
+  - O método `Site Cloner` básico não reproduz mecanismos modernos de proteção (como HSTS estrito, CSP e MFA FIDO2), servindo exclusivamente como demonstração didática do vetor clássico de credential harvesting.
